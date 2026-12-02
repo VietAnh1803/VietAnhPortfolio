@@ -1085,10 +1085,10 @@ function Experience() {
       "Collaborated on wearable health research, model benchmarking, OCR evaluation, and Flutter interface design.",
     ],
     [
-      "2022 – 2026",
-      "Computer Science — program completed",
+      "2022 – Nov 2026",
+      "Computer Science — graduated",
       "at HCMUT, VNU-HCM",
-      "Completed all requirements for the Computer Science program, majoring in Information Systems, at Ho Chi Minh City University of Technology (HCMUT), VNU-HCM. Expected graduation: November 2026.",
+      "Graduated in November 2026 from the Computer Science program, majoring in Information Systems, at Ho Chi Minh City University of Technology (HCMUT), VNU-HCM.",
     ],
   ];
   return (
