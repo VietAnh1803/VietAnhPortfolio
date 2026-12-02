@@ -1,15 +1,12 @@
 """Build the one-page public CV. Requires reportlab; run from any directory."""
 
 from pathlib import Path
-import os
 
 from reportlab import rl_config
 from reportlab.lib import colors
 from reportlab.lib.enums import TA_CENTER
 from reportlab.lib.pagesizes import A4
 from reportlab.lib.styles import ParagraphStyle
-from reportlab.pdfbase import pdfmetrics
-from reportlab.pdfbase.ttfonts import TTFont
 from reportlab.platypus import (
     HRFlowable, Paragraph, SimpleDocTemplate, Spacer, Table, TableStyle,
 )
@@ -20,18 +17,7 @@ ROOT = Path(__file__).resolve().parents[1]
 rl_config.useA85 = False
 OUTPUT = ROOT / "public" / "Nguyen-Viet-Anh-CV.pdf"
 WIDTH = A4[0] - 80
-font_dir = Path(os.environ.get("WINDIR", "C:/Windows")) / "Fonts"
-font_files = {"CV": "times.ttf", "CV-Bold": "timesbd.ttf",
-              "CV-Italic": "timesi.ttf", "CV-BoldItalic": "timesbi.ttf"}
-if all((font_dir / filename).exists() for filename in font_files.values()):
-    for name, filename in font_files.items():
-        pdfmetrics.registerFont(TTFont(name, str(font_dir / filename)))
-    pdfmetrics.registerFontFamily(
-        "CV", normal="CV", bold="CV-Bold", italic="CV-Italic", boldItalic="CV-BoldItalic",
-    )
-    regular, bold = "CV", "CV-Bold"
-else:
-    regular, bold = "Times-Roman", "Times-Bold"
+regular, bold = "Times-Roman", "Times-Bold"
 BODY = ParagraphStyle("Body", fontName=regular, fontSize=9.6, leading=11.2)
 META = ParagraphStyle("Meta", parent=BODY, spaceAfter=3)
 BULLET = ParagraphStyle(
@@ -80,7 +66,7 @@ def entry(title, date):
 
 
 def bullet(value):
-    story.append(Paragraph(value, BULLET, bulletText="\u2022"))
+    story.append(Paragraph(value, BULLET, bulletText="-"))
 
 
 text("Nguyen Viet Anh", TITLE)
