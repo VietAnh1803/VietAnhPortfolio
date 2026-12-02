@@ -129,6 +129,16 @@ bullet("Connected VNStock, Kafka, PySpark Structured Streaming, TimescaleDB and 
        "persisted watermarks, Bronze/Silver/DW layers and Streams &amp; Tasks.")
 bullet("Built Streamlit/Plotly dashboards and Docker Compose services with Nginx, ZooKeeper, Kafka/Spark monitoring, "
        "pgAdmin and Linux/systemd operations.")
+story.append(Spacer(1, 3))
+entry("LeakageLab - Temporal Risk Benchmark", "Oct 2026")
+text("<i>Independent, AI-assisted project; synthetic risk data</i> | " + link(
+    "GitHub", "https://github.com/VietAnh1803/LeakageLab"
+) + " | " + link(
+    "Kaggle", "https://www.kaggle.com/code/vanh1803/leakagelab-public-reference-solver"
+), META)
+bullet("Built a temporal-risk benchmark with 50,000 synthetic transactions, delayed labels and time-based model selection.")
+bullet("Published an offline CPU notebook producing 10,051 predictions; added an ID-based grader and 18 automated tests. "
+       "Synthetic-data results do not establish real-world performance.")
 
 section("Technical Skills")
 text("<b>ML &amp; Evaluation:</b> Python, NumPy, Pandas, scikit-learn, LightGBM, PyTorch, CatBoost, imbalanced-learn.")
@@ -143,7 +153,7 @@ text(link("Relational Database Administration (DBA)", "https://coursera.org/veri
 
 SimpleDocTemplate(
     str(OUTPUT), pagesize=A4, leftMargin=40, rightMargin=40,
-    topMargin=31, bottomMargin=29, title="Nguyen Viet Anh - CV",
+    topMargin=31, bottomMargin=26, title="Nguyen Viet Anh - CV",
     author="Nguyen Viet Anh", subject="Data Engineering and Applied Machine Learning",
 ).build(story)
 print(OUTPUT)
