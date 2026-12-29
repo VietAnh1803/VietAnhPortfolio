@@ -12,7 +12,7 @@
       .main-line { fill: none; stroke: #171717; stroke-width: 1; marker-end: url(#arrow-black); }
       .blue-line { fill: none; stroke: #1760bd; stroke-width: 1.2; marker-end: url(#arrow-blue); }
       .red-line { fill: none; stroke: #d3342c; stroke-width: 1.2; marker-end: url(#arrow-red); }
-      .box { fill: #fff0cb; stroke: #d4cdb2; stroke-width: 1; }
+      .box { fill: #fff0cb; stroke: #bad1dc; stroke-width: 1; }
     </style>
     <marker id="arrow-black" markerWidth="5" markerHeight="5" refX="4.4" refY="2.5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0 5 2.5 0 5z" fill="#171717"/></marker>
     <marker id="arrow-blue" markerWidth="5" markerHeight="5" refX="4.4" refY="2.5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0 5 2.5 0 5z" fill="#1760bd"/></marker>
@@ -21,7 +21,7 @@
       <path d="M0 11v29c0 6 8.5 10.5 20 10.5S40 46 40 40V11"/>
       <ellipse cx="20" cy="11" rx="20" ry="10.5"/>
     </g>
-    <g id="table-icon" fill="#fffdf0" stroke="#73918d" stroke-width=".6">
+    <g id="table-icon" fill="#fafdfe" stroke="#73918d" stroke-width=".6">
       <rect x="0" y="0" width="20" height="20"/>
       <path d="M4 0v20M8 0v20M12 0v20M16 0v20M0 4h20M0 8h20M0 12h20M0 16h20" fill="none"/>
     </g>
@@ -33,9 +33,9 @@
   <rect x="13" y="14" width="147" height="298" rx="23" fill="#e9e9e9"/>
   <rect x="190" y="15" width="112" height="262" rx="20" fill="#e9e9e9"/>
   <rect x="331" y="15" width="155" height="263" rx="22" fill="#e9e9e9"/>
-  <rect x="337" y="49" width="141" height="214" rx="23" fill="#deeadc" stroke="#b8d4ad" stroke-width="1.1"/>
+  <rect x="337" y="49" width="141" height="214" rx="23" fill="#dae9f0" stroke="#aad1e4" stroke-width="1.1"/>
   <rect x="515" y="15" width="317" height="297" rx="27" fill="#e9e9e9"/>
-  <rect x="522" y="49" width="297" height="249" rx="29" fill="#e0eadf" stroke="#b6d3ae" stroke-width="1.1"/>
+  <rect x="522" y="49" width="297" height="249" rx="29" fill="#dde9ee" stroke="#aad0e2" stroke-width="1.1"/>
   <rect x="535" y="64" width="139" height="115" rx="15" fill="#f1deda" stroke="#d8aaa0" stroke-width="1.1"/>
 
   <text class="section center" x="87" y="45">SOURCES</text>
@@ -60,10 +60,10 @@
   <use href="#table-icon" x="216" y="89"/>
   <text class="label center" x="261" y="102">Table</text>
   <rect class="box" x="206" y="145" width="79" height="29" rx="4"/>
-  <rect x="215" y="149" width="12" height="20" rx="1" fill="#c8c5ad"/>
-  <rect x="218" y="152" width="8" height="6" fill="#8c8d84"/>
-  <rect x="223" y="159" width="16" height="10" fill="#b0afa0"/>
-  <rect x="228" y="164" width="11" height="5" fill="#969687"/>
+  <rect x="215" y="149" width="12" height="20" rx="1" fill="#b3c8d1"/>
+  <rect x="218" y="152" width="8" height="6" fill="#868d91"/>
+  <rect x="223" y="159" width="16" height="10" fill="#a4b0b7"/>
+  <rect x="228" y="164" width="11" height="5" fill="#8a979d"/>
   <text class="label center" x="261" y="163">File</text>
 
   <!-- ODI extract and integration modules. -->
@@ -85,8 +85,8 @@
   <use href="#table-icon" x="566" y="140"/>
   <text class="label center" x="615" y="153">STA Table</text>
   <rect class="box" x="556" y="205" width="87" height="28" rx="4"/>
-  <rect x="560" y="209" width="31" height="21" rx="1" fill="#fffdf0" stroke="#c6bfa3" stroke-width=".8"/>
-  <rect x="563" y="211" width="25" height="8" fill="#eeeadd" stroke="#c6bfa3" stroke-width=".5"/>
+  <rect x="560" y="209" width="31" height="21" rx="1" fill="#fafdfe" stroke="#abc3cf" stroke-width=".8"/>
+  <rect x="563" y="211" width="25" height="8" fill="#eeeadd" stroke="#abc3cf" stroke-width=".5"/>
   <text class="tiny center" x="576" y="227" font-weight="700">package</text>
   <text class="label center" x="617" y="224">Package</text>
   <rect class="box" x="702" y="186" width="86" height="29" rx="4"/>

@@ -31,3 +31,10 @@ https://assets.tigerdata.com/timescale-web/brand/tiger-data/flat-logos/download/
 Brand reference: https://www.tigerdata.com/brand
 The legacy Simple Icons clock/tiger mark was replaced. TimescaleDB remains
 the database product name; Tiger Data is the current company brand.
+
+Added on 2026-12-29:
+- airflow, mongodb, mysql, sqlserver, githubactions, pytorch, scikitlearn:
+  "original" SVG icons from the devicon npm package, version 2.18.0.
+- dbt #FF694B, opensearch #005EB8, ollama #000000: paths from the simple-icons npm
+  package, version 13, with the brand colors listed in that package.
+- oracle-goldengate-mark.png: the supplied GoldenGate PNG, cropped and on white.
