@@ -118,9 +118,10 @@ function Stage() {
                   </p>
                   <p className="fine">
                     My stock data pipeline: Big Data coursework by a team of
-                    three, which I extended in 2026. It runs in CI on sample
-                    data with a Snowflake emulator, not on live market data. The
-                    scene behind this text is an illustration.
+                    three, where I wrote all the code. I extended it in 2026. It
+                    runs in CI on sample data with a Snowflake emulator, not on
+                    live market data. The scene behind this text is an
+                    illustration.
                   </p>
                 </>
               )}
