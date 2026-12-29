@@ -193,7 +193,7 @@ export const certificates = [
   [
     "Introduction to Data Engineering",
     "IBM, Aug 2026",
-    "ibm-intro-data-engineering.jpg",
+    "ibm-intro-data-engineering-cropped.webp",
     verify("M1BKYHR20V6U"),
   ],
   [
@@ -217,7 +217,7 @@ export const certificates = [
   [
     "Introduction to Relational Databases (RDBMS)",
     "IBM, Sep 2026",
-    "ibm-relational-databases.jpg",
+    "ibm-relational-databases-cropped.webp",
     verify("MQC0S2FFHCM5"),
   ],
   [
@@ -229,7 +229,7 @@ export const certificates = [
   [
     "Python for Data Science, AI & Development",
     "IBM, Sep 2026",
-    "ibm-python-data-science.jpg",
+    "ibm-python-data-science-cropped.webp",
     verify("F3ZLX53QOUHF"),
   ],
   [

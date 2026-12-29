@@ -1,12 +1,11 @@
 import { useEffect, useRef, useState } from "react";
+import Certificates from "./Certificates";
 import {
-  CERTIFICATES,
   EMAIL,
   GITHUB,
   KAGGLE,
   LINKEDIN,
   STOCK,
-  certificates,
   earlier,
   jobs,
   projects,
@@ -321,56 +320,6 @@ function Tools() {
           </ul>
         </div>
       ))}
-    </section>
-  );
-}
-
-function Certificates() {
-  const track = useRef(null);
-  const move = (by) => {
-    const card = track.current.querySelector("li");
-    track.current.scrollBy({ left: by * card.offsetWidth, behavior: "smooth" });
-  };
-  useEffect(() => {
-    // Open on the third card, so the row reads as a row from the start.
-    const cards = track.current.children;
-    track.current.scrollLeft = cards[2].offsetLeft - cards[0].offsetLeft;
-  }, []);
-  return (
-    <section id="credentials" className="section certificates">
-      <header className="section-head">
-        <h2>Degree and certificates</h2>
-        <p>
-          Computer Science, major in Information Systems, at Ho Chi Minh City
-          University of Technology (HCMUT), VNU-HCM. Graduated November 2026.
-        </p>
-      </header>
-      <ul className="track" ref={track}>
-        {certificates.map(([title, issuer, image, href]) => (
-          <li key={title}>
-            <a href={href}>
-              <img
-                src={`${BASE}credentials/${image}`}
-                alt={`Certificate: ${title}`}
-                loading="lazy"
-              />
-              <strong>{title}</strong>
-              <span>{issuer}</span>
-            </a>
-          </li>
-        ))}
-      </ul>
-      <div className="track-controls">
-        <button type="button" onClick={() => move(-1)}>
-          Previous
-        </button>
-        <button type="button" onClick={() => move(1)}>
-          Next
-        </button>
-        <p>
-          Open a card to verify it. <a href={CERTIFICATES}>All certificates</a>
-        </p>
-      </div>
     </section>
   );
 }
