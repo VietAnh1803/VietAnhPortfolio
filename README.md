@@ -1,6 +1,6 @@
 # Nguyen Viet Anh · Portfolio
 
-Personal portfolio for Nguyen Viet Anh, a data engineer working across reliable data systems and applied machine learning.
+Personal portfolio for Nguyen Viet Anh, a data engineer working with Oracle data warehousing, CDC, and streaming ingestion.
 
 [View portfolio](https://vietanh1803.github.io/VietAnhPortfolio/) · [GitHub profile](https://github.com/VietAnh1803)
 
@@ -28,7 +28,8 @@ npm run deploy
 ## Content notes
 
 - Project summaries cover professional, academic, and independent work. Model results include their evaluation conditions and limitations.
-- Certificate cards link to issuer verification pages or the supplied PDFs. Third-party icon licenses and attribution are included in `public/tech-icons/`.
+- The opening scene (`src/scene.js`) is plain WebGL without a library. It shows made-up data and stops when it is off screen or when reduced motion is requested.
+- Certificate links open the issuer verification pages.
 - `public/` contains the assets used by the website, including the downloadable CV and certificate previews.
 - The `public/.nojekyll` file keeps GitHub Pages from applying Jekyll processing to the Vite output.
 

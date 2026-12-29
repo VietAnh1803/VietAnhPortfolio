@@ -8,10 +8,10 @@ $graphics.SmoothingMode = [System.Drawing.Drawing2D.SmoothingMode]::AntiAlias
 $graphics.TextRenderingHint = [System.Drawing.Text.TextRenderingHint]::AntiAliasGridFit
 
 $background = [System.Drawing.ColorTranslator]::FromHtml('#111716')
-$ink = [System.Drawing.ColorTranslator]::FromHtml('#f1f3eb')
-$accent = [System.Drawing.ColorTranslator]::FromHtml('#d7ef73')
-$quiet = [System.Drawing.ColorTranslator]::FromHtml('#aebaaa')
-$rule = [System.Drawing.ColorTranslator]::FromHtml('#536257')
+$ink = [System.Drawing.ColorTranslator]::FromHtml('#ecf3f7')
+$accent = [System.Drawing.ColorTranslator]::FromHtml('#bbe9ff')
+$quiet = [System.Drawing.ColorTranslator]::FromHtml('#a9b9c0')
+$rule = [System.Drawing.ColorTranslator]::FromHtml('#526067')
 
 $graphics.Clear($background)
 $inkBrush = [System.Drawing.SolidBrush]::new($ink)
@@ -33,7 +33,7 @@ $nameWidth = $graphics.MeasureString('VIET ANH', $display, 1000, $format).Width
 $graphics.DrawString('.', $display, $accentBrush, 177 + $nameWidth - 6, 312, $format)
 
 $graphics.DrawLine($rulePen, 67, 520, 1133, 520)
-$graphics.DrawString('DATA ENGINEER / APPLIED ML', $small, $inkBrush, 67, 550, $format)
+$graphics.DrawString('DATA ENGINEER / DWH, ETL, CDC', $small, $inkBrush, 67, 550, $format)
 $graphics.DrawString('HO CHI MINH CITY, VN', $small, $quietBrush, 856, 550, $format)
 
 $target = Join-Path $PSScriptRoot '..\public\og-cover.png'
