@@ -369,15 +369,14 @@ h1 span {
     transparent
   );
 }
-.filters,
-.track-controls {
+.filters {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
   gap: 0.75rem;
 }
 .filters button,
-.track-controls button {
+.cert-controls button {
   min-height: 2.875rem;
   padding-inline: 1.25rem;
   border: 1.5px solid var(--rule);
@@ -388,7 +387,7 @@ h1 span {
   cursor: pointer;
 }
 .filters button:hover,
-.track-controls button:hover {
+.cert-controls button:hover {
   border-color: var(--blue);
 }
 .filters button[aria-pressed="true"] {
@@ -409,7 +408,6 @@ h1 span {
 }
 .wall-row ul,
 .mini-logos,
-.track,
 .catalog ul,
 .catalog ol {
   margin: 0;
@@ -624,103 +622,83 @@ h1 span {
 }
 
 /* Certificates */
-.certificates {
-  overflow: clip;
-}
-.track {
-  isolation: isolate;
-  --card: min(34rem, 76vw);
-  display: flex;
-  margin-inline: calc(-1 * var(--gutter));
-  padding: 1.5rem calc(50vw - var(--card) / 2) 2.5rem;
-  overflow-x: auto;
-  scroll-snap-type: x mandatory;
-  scrollbar-width: none;
-}
-.track li {
+.certificates .section-head {
   position: relative;
-  flex: none;
-  width: var(--card);
-  scroll-snap-align: center;
+  z-index: 1;
 }
-.track a {
+.cert-show {
   display: grid;
-  gap: 0.2rem;
-  text-align: center;
-  text-decoration: none;
+  grid-template-columns: minmax(0, 1.7fr) minmax(0, 1fr);
+  gap: clamp(2.5rem, 6vw, 6rem);
+  align-items: center;
 }
-.track img {
-  display: block;
-  width: 100%;
+.cert-frame {
+  position: relative;
   aspect-ratio: 1.36;
-  margin-bottom: 1.1rem;
-  border-radius: 6px;
-  background: #fff;
-  object-fit: contain;
 }
-.track strong {
-  font-size: 1.25rem;
-  line-height: 1.25;
+/* Larger than the frame, so tiles can leave it. */
+.cert-frame canvas {
+  position: absolute;
+  inset: -30% -26%;
+  width: 152%;
+  height: 160%;
+  pointer-events: none;
 }
-.track span {
-  color: var(--ink-2);
-  font-size: 1rem;
+.cert-frame a {
+  position: absolute;
+  inset: 0;
 }
-@supports (animation-timeline: view(inline)) {
-  .track li {
-    animation: turn linear both;
-    animation-timeline: view(inline);
-  }
-  .track a > :not(img) {
-    animation: name linear both;
-    animation-timeline: view(inline);
-  }
-}
-@keyframes turn {
-  0% {
-    z-index: 0;
-    transform: perspective(1200px) translateX(-34%) rotateY(-58deg) scale(0.72);
-  }
-  50% {
-    z-index: 20;
-    transform: perspective(1200px);
-  }
-  100% {
-    z-index: 0;
-    transform: perspective(1200px) translateX(34%) rotateY(58deg) scale(0.72);
-  }
-}
-@keyframes name {
-  0%,
-  34%,
-  66%,
-  100% {
-    opacity: 0;
-  }
-  50% {
-    opacity: 1;
-  }
-}
-.track-steps {
-  display: flex;
-  justify-content: center;
-  gap: 0.5rem;
-  margin-bottom: 1.75rem;
-}
-.track-steps i {
-  width: 1.25rem;
-  height: 4px;
-  overflow: hidden;
-  border-radius: 2px;
-  background: var(--rule);
-  transition: width 300ms ease;
-}
-.track-steps .is-current {
-  width: 3.5rem;
-}
-.track-steps b {
-  display: block;
+.cert-frame img {
+  width: 100%;
   height: 100%;
+  object-fit: contain;
+  opacity: 0;
+}
+.cert-frame .is-sharp {
+  opacity: 1;
+  transition: opacity 180ms ease;
+}
+.cert-side {
+  position: relative;
+  display: grid;
+  gap: 1.75rem;
+}
+.cert-side ol {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.cert-side li button {
+  position: relative;
+  display: grid;
+  width: 100%;
+  padding: 0.6rem 0;
+  border: 0;
+  border-bottom: 1px solid var(--rule);
+  background: none;
+  color: var(--ink-2);
+  line-height: 1.3;
+  text-align: left;
+  cursor: pointer;
+}
+.cert-side li strong {
+  font-size: 1.125rem;
+  font-weight: 600;
+}
+.cert-side li span {
+  font-size: 0.9375rem;
+}
+.cert-side li button:hover,
+.cert-side li [aria-current] {
+  color: var(--ink);
+}
+.cert-side li [aria-current] strong {
+  color: var(--blue);
+}
+.cert-side i {
+  position: absolute;
+  inset: auto 0 -1px;
+  height: 2px;
   background: var(--blue);
   transform-origin: left;
   animation: fill linear both;
@@ -730,12 +708,10 @@ h1 span {
     transform: scaleX(0);
   }
 }
-.track-controls {
-  justify-content: center;
-}
-.track-controls button:disabled {
-  opacity: 0.4;
-  cursor: default;
+.cert-controls {
+  display: flex;
+  align-items: center;
+  gap: 1.25rem;
 }
 
 /* The certificate under the pointer, large enough to read. It never takes the pointer. */
@@ -770,7 +746,7 @@ h1 span {
 @media (prefers-reduced-motion: reduce) {
   .catalog path,
   .zoom img,
-  .track-steps b {
+  .cert-side i {
     animation: none;
   }
 }
@@ -841,6 +817,7 @@ h1 span {
   .results dt {
     margin-bottom: 1.25rem;
   }
+  .cert-show,
   .wall-row,
   .feature,
   .feature.is-flipped {

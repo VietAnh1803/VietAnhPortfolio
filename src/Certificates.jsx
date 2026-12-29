@@ -1,81 +1,92 @@
 import { useEffect, useRef, useState } from "react";
 import { CERTIFICATES, certificates } from "./content";
+import { createMorph } from "./morph";
 
 const FOLDER = `${import.meta.env.BASE_URL}credentials/`;
-const SECONDS = 4; // long enough to read a title and recognise the certificate
-const last = certificates.length - 1;
+const REST = 4200; // long enough to read the title and recognise the certificate
+const CHANGE = 2500;
+const url = (index) => FOLDER + certificates[index][2];
 
 export default function Certificates() {
-  const track = useRef(null);
-  const direction = useRef(1);
+  const canvas = useRef(null);
+  const frame = useRef(null);
+  const morph = useRef(null);
+  const drawn = useRef(null);
   const hover = useRef(0);
-  const [current, setCurrent] = useState(0);
-  const [zoomed, setZoomed] = useState(null);
-  const [held, setHeld] = useState(false);
-  const [seen, setSeen] = useState(false);
-  const [restarts, setRestarts] = useState(0);
-  const [playing, setPlaying] = useState(
-    () => !window.matchMedia("(prefers-reduced-motion: reduce)").matches,
+  const [still] = useState(
+    () => window.matchMedia("(prefers-reduced-motion: reduce)").matches,
   );
-  const running = playing && seen && !held;
-
-  const show = (index) => {
-    const list = track.current;
-    list.scrollTo({
-      left: index * list.children[0].offsetWidth,
-      behavior: "smooth",
-    });
-  };
-  const step = (by) => {
-    show(Math.min(last, Math.max(0, current + by)));
-    setRestarts((n) => n + 1);
-  };
+  const [index, setIndex] = useState(0);
+  const [settled, setSettled] = useState(null);
+  const [seen, setSeen] = useState(false);
+  const [entered, setEntered] = useState(false);
+  const [held, setHeld] = useState(false);
+  const [zoomed, setZoomed] = useState(false);
+  const [playing, setPlaying] = useState(!still);
+  const resting = settled === index;
+  const running = playing && seen && !held && resting;
 
   useEffect(() => {
+    if (!still) morph.current = createMorph(canvas.current, frame.current);
     const watcher = new IntersectionObserver(
-      ([entry]) => setSeen(entry.isIntersecting),
-      {
-        threshold: 0.5,
+      ([entry]) => {
+        setSeen(entry.isIntersecting);
+        if (entry.isIntersecting) setEntered(true);
       },
+      { threshold: 0.35 },
     );
-    watcher.observe(track.current);
-    // Open on the second card, so there is one on either side from the start.
-    track.current.scrollLeft = track.current.children[0].offsetWidth;
-    return () => watcher.disconnect();
-  }, []);
+    watcher.observe(frame.current);
+    return () => {
+      watcher.disconnect();
+      morph.current?.stop();
+      morph.current = null;
+      clearTimeout(hover.current);
+    };
+  }, [still]);
+
+  // The first certificate assembles out of nothing, the others out of the one before.
+  useEffect(() => {
+    if (!entered) return undefined;
+    let live = true;
+    const from = drawn.current === null ? null : url(drawn.current);
+    const change = morph.current
+      ? morph.current.play(from, url(index), CHANGE).catch(() => true)
+      : Promise.resolve(true);
+    change.then((finished) => {
+      if (!live || !finished) return;
+      drawn.current = index;
+      setSettled(index);
+      morph.current
+        ?.preload(url((index + 1) % certificates.length))
+        .catch(() => {});
+    });
+    return () => {
+      live = false;
+      drawn.current = index;
+    };
+  }, [index, entered]);
 
   useEffect(() => {
     if (!running) return undefined;
-    // At either end the row turns around instead of racing back past every card.
-    const timer = setTimeout(() => {
-      if (current >= last) direction.current = -1;
-      if (current <= 0) direction.current = 1;
-      show(current + direction.current);
-    }, SECONDS * 1000);
+    const timer = setTimeout(
+      () => setIndex((i) => (i + 1) % certificates.length),
+      REST,
+    );
     return () => clearTimeout(timer);
-  }, [running, current, restarts]);
+  }, [running, index]);
 
-  useEffect(() => () => clearTimeout(hover.current), []);
-
-  const onScroll = () => {
-    const list = track.current;
-    setCurrent(Math.round(list.scrollLeft / list.children[0].offsetWidth));
-  };
-  const enter = (event, index) => {
+  const enter = (event) => {
     if (event.pointerType === "touch") return;
     setHeld(true);
     clearTimeout(hover.current);
-    // Moving across the row should not flash every card.
-    hover.current = setTimeout(
-      () => setZoomed(index),
-      zoomed === null ? 220 : 90,
-    );
+    hover.current = setTimeout(() => setZoomed(true), 260);
   };
   const leave = () => {
     clearTimeout(hover.current);
-    setZoomed(null);
     setHeld(false);
+    setZoomed(false);
   };
+  const [title, , , href] = certificates[index];
 
   return (
     <section id="credentials" className="section certificates">
@@ -86,76 +97,62 @@ export default function Certificates() {
           University of Technology (HCMUT), VNU-HCM. Graduated November 2026.
         </p>
       </header>
-      <ul
-        className="track"
-        ref={track}
-        onScroll={onScroll}
-        onPointerLeave={leave}
-        onPointerDown={() => setRestarts((n) => n + 1)}
-        onWheel={() => setRestarts((n) => n + 1)}
-      >
-        {certificates.map(([title, issuer, image, href], index) => (
-          <li key={title}>
-            <a
-              href={href}
-              onPointerEnter={(event) => enter(event, index)}
-              onFocus={() => setHeld(true)}
-              onBlur={() => setHeld(false)}
-            >
-              <img
-                src={FOLDER + image}
-                alt={`Certificate: ${title}`}
-                loading="lazy"
-              />
-              <strong>{title}</strong>
-              <span>{issuer}</span>
-            </a>
-          </li>
-        ))}
-      </ul>
-      <div className="track-steps" aria-hidden="true">
-        {certificates.map(([title], index) => (
-          <i
-            key={title}
-            className={index === current ? "is-current" : undefined}
+      <div className="cert-show">
+        <div className="cert-frame" ref={frame}>
+          <canvas ref={canvas} aria-hidden="true" />
+          <a
+            href={href}
+            onPointerEnter={enter}
+            onPointerLeave={leave}
+            onFocus={() => setHeld(true)}
+            onBlur={() => setHeld(false)}
           >
-            {index === current && (
-              <b
-                key={`${current}-${restarts}-${running}`}
-                style={{
-                  animationDuration: `${SECONDS}s`,
-                  animationPlayState: running ? "running" : "paused",
-                }}
-              />
-            )}
-          </i>
-        ))}
-      </div>
-      <div className="track-controls">
-        <button type="button" onClick={() => step(-1)} disabled={current === 0}>
-          Previous
-        </button>
-        <button type="button" onClick={() => setPlaying(!playing)}>
-          {playing ? "Pause" : "Play"}
-        </button>
-        <button
-          type="button"
-          onClick={() => step(1)}
-          disabled={current === last}
-        >
-          Next
-        </button>
-        <p>
-          Open a card to verify it. <a href={CERTIFICATES}>All certificates</a>
-        </p>
+            <img
+              className={resting ? "is-sharp" : undefined}
+              src={url(index)}
+              alt={`Certificate: ${title}`}
+            />
+          </a>
+        </div>
+        <div className="cert-side">
+          <ol>
+            {certificates.map(([name, issuer], i) => (
+              <li key={name}>
+                <button
+                  type="button"
+                  aria-current={i === index ? "true" : undefined}
+                  onClick={() => setIndex(i)}
+                >
+                  <strong>{name}</strong>
+                  <span>{issuer}</span>
+                  {i === index && (
+                    <i
+                      key={`${index}-${running}`}
+                      style={{
+                        animationDuration: `${REST}ms`,
+                        animationPlayState: running ? "running" : "paused",
+                      }}
+                    />
+                  )}
+                </button>
+              </li>
+            ))}
+          </ol>
+          <div className="cert-controls">
+            <button type="button" onClick={() => setPlaying(!playing)}>
+              {playing ? "Pause" : "Play"}
+            </button>
+            <p>
+              <a href={CERTIFICATES}>All certificates</a>
+            </p>
+          </div>
+        </div>
       </div>
       <div
-        className={zoomed === null ? "zoom" : "zoom is-open"}
+        className={zoomed && resting ? "zoom is-open" : "zoom"}
         aria-hidden="true"
       >
-        {zoomed !== null && (
-          <img src={FOLDER + certificates[zoomed][2]} alt="" />
-        )}
+        {zoomed && resting && <img src={url(index)} alt="" />}
       </div>
     </section>
   );
