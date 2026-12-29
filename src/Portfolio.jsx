@@ -1,11 +1,8 @@
 import { useEffect, useRef, useState } from "react";
 import Certificates from "./Certificates";
+import Contact from "./Contact";
 import {
   newTab,
-  EMAIL,
-  GITHUB,
-  KAGGLE,
-  LINKEDIN,
   STOCK,
   earlier,
   jobs,
@@ -333,33 +330,6 @@ function Tools() {
         </div>
       ))}
     </section>
-  );
-}
-
-function Contact() {
-  const [name, domain] = EMAIL.split("@");
-  return (
-    <footer id="contact" className="contact">
-      <h2>Hiring a data engineer?</h2>
-      <a className="mail" href={`mailto:${EMAIL}`}>
-        {name}
-        <wbr />@{domain}
-      </a>
-      <p className="links">
-        <a {...newTab} href={CV}>
-          CV (PDF)
-        </a>
-        <a {...newTab} href={LINKEDIN}>
-          LinkedIn
-        </a>
-        <a {...newTab} href={GITHUB}>
-          GitHub
-        </a>
-        <a {...newTab} href={KAGGLE}>
-          Kaggle
-        </a>
-      </p>
-    </footer>
   );
 }
 

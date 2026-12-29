@@ -752,36 +752,90 @@ h1 span {
 }
 
 .contact {
-  display: grid;
-  gap: clamp(1.5rem, 3vw, 2.5rem);
-  margin-top: clamp(6rem, 13vw, 12rem);
-  padding: clamp(4rem, 9vw, 8rem) var(--gutter);
-  background: var(--blue);
-  color: var(--bg);
+  margin-top: clamp(7rem, 14vw, 13rem);
+  padding: 0 var(--gutter) clamp(2.5rem, 5vw, 4.5rem);
+  overflow-x: clip;
 }
 .contact h2 {
-  font-size: clamp(1.5rem, 2.4vw, 2.25rem);
+  font-size: clamp(4rem, 17vw, 17rem);
+  letter-spacing: -0.05em;
 }
-.mail {
-  font-size: clamp(1.75rem, 5.05vw, 5.5rem);
-  font-weight: 680;
-  font-stretch: 100%;
-  letter-spacing: -0.045em;
-  line-height: 1;
-  text-decoration-color: currentColor;
-  text-decoration-thickness: 0.05em;
-  text-underline-offset: 0.14em;
-  overflow-wrap: anywhere;
+.contact-word:not([hidden]) {
+  position: relative;
+  height: clamp(6.5rem, 23vw, 52vh);
 }
-.contact a:hover {
-  color: inherit;
-  text-decoration-thickness: 0.12em;
+.contact-word canvas {
+  position: absolute;
+  top: -11rem;
+  left: calc(var(--gutter) * -1);
+  width: calc(100% + var(--gutter) * 2);
+  height: calc(100% + 17rem);
+  pointer-events: none;
 }
-.contact .links a {
-  text-decoration-color: currentColor;
+.contact-row {
+  position: relative;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: end;
+  justify-content: space-between;
+  gap: 2.5rem 4rem;
+  margin-top: clamp(1.5rem, 3vw, 3rem);
 }
-.contact :focus-visible {
-  outline-color: var(--bg);
+.contact-mail {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  max-width: none;
+  margin-top: 1.5rem;
+}
+.contact-mail .button {
+  max-width: 100%;
+  padding-inline: min(1.5rem, 4vw);
+  font-size: min(1.125rem, 4.2vw);
+}
+.contact-mail button {
+  min-height: 3.25rem;
+  min-width: 6rem;
+  padding-inline: 1.25rem;
+  border: 1.5px solid var(--rule);
+  border-radius: 4px;
+  background: none;
+  color: var(--ink);
+  font-weight: 600;
+  cursor: pointer;
+}
+.contact-mail button:hover {
+  border-color: var(--blue);
+}
+.contact ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem 2.25rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.contact li a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 3.25rem;
+  font-size: clamp(1.25rem, 1.8vw, 1.75rem);
+  font-weight: 640;
+  font-stretch: 108%;
+  letter-spacing: -0.02em;
+}
+@media (max-width: 640px) {
+  .contact-word:not([hidden]) {
+    height: 72vw;
+  }
+}
+.unseen {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
 }
 
 @media (max-width: 800px) {
