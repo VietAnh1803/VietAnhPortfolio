@@ -1,3 +1,6 @@
+// Links that leave the page open beside it, so the portfolio stays where it was.
+export const newTab = { target: "_blank", rel: "noopener noreferrer" };
+
 export const EMAIL = "nguyenvietanh1803.hcmut@gmail.com";
 export const GITHUB = "https://github.com/VietAnh1803";
 export const LINKEDIN = "https://www.linkedin.com/in/nguyenvietanh180304/";

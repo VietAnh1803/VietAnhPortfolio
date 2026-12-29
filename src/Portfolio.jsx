@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from "react";
 import Certificates from "./Certificates";
 import {
+  newTab,
   EMAIL,
   GITHUB,
   KAGGLE,
@@ -85,7 +86,7 @@ function Stage() {
             and ODI at OSAS; Kafka, PySpark, Airflow and dbt in my own projects.
           </p>
           <div className="actions">
-            <a className="button" href={CV}>
+            <a {...newTab} className="button" href={CV}>
               Download CV
             </a>
             <a className="button button-line" href="#stock-pipeline">
@@ -105,11 +106,18 @@ function Stage() {
               {i === story.length - 1 && (
                 <>
                   <p className="links">
-                    <a href={STOCK}>Source code</a>
-                    <a href={`${STOCK}/blob/main/DOCS/SYSTEM_DESIGN.md`}>
+                    <a {...newTab} href={STOCK}>
+                      Source code
+                    </a>
+                    <a
+                      {...newTab}
+                      href={`${STOCK}/blob/main/DOCS/SYSTEM_DESIGN.md`}
+                    >
                       System design
                     </a>
-                    <a href={`${STOCK}/actions`}>Test runs</a>
+                    <a {...newTab} href={`${STOCK}/actions`}>
+                      Test runs
+                    </a>
                   </p>
                   <p className="fine">
                     My stock data pipeline: Big Data coursework by a team of
@@ -164,7 +172,7 @@ function Work() {
                 ["on-dark", "insurance-dwh-flow-dark.svg"],
                 ["on-light", "insurance-dwh-flow.svg"],
               ].map(([name, file]) => (
-                <a key={file} className={name} href={BASE + file}>
+                <a {...newTab} key={file} className={name} href={BASE + file}>
                   <img
                     src={BASE + file}
                     alt="Load path of the insurance warehouse: source systems, operational store, ODI extract and transform steps, staging tables, a package, then warehouse and error tables"
@@ -216,8 +224,12 @@ function Projects() {
         would, is still untested.
       </p>
       <p className="links">
-        <a href="https://github.com/Brookvita3/HealthMate">Backend and OCR</a>
-        <a href="https://github.com/Btbach25/HealthMate_FE">Flutter app</a>
+        <a {...newTab} href="https://github.com/Brookvita3/HealthMate">
+          Backend and OCR
+        </a>
+        <a {...newTab} href="https://github.com/Btbach25/HealthMate_FE">
+          Flutter app
+        </a>
       </p>
 
       <header className="section-head section-gap">
@@ -236,7 +248,7 @@ function Projects() {
             {links && (
               <p className="links">
                 {links.map(([name, href]) => (
-                  <a key={href} href={href}>
+                  <a {...newTab} key={href} href={href}>
                     {name}
                   </a>
                 ))}
@@ -248,7 +260,7 @@ function Projects() {
       <p className="links earlier">
         <span>Earlier coursework:</span>
         {earlier.map(([title, href]) => (
-          <a key={href} href={href}>
+          <a {...newTab} key={href} href={href}>
             {title}
           </a>
         ))}
@@ -334,10 +346,18 @@ function Contact() {
         <wbr />@{domain}
       </a>
       <p className="links">
-        <a href={CV}>CV (PDF)</a>
-        <a href={LINKEDIN}>LinkedIn</a>
-        <a href={GITHUB}>GitHub</a>
-        <a href={KAGGLE}>Kaggle</a>
+        <a {...newTab} href={CV}>
+          CV (PDF)
+        </a>
+        <a {...newTab} href={LINKEDIN}>
+          LinkedIn
+        </a>
+        <a {...newTab} href={GITHUB}>
+          GitHub
+        </a>
+        <a {...newTab} href={KAGGLE}>
+          Kaggle
+        </a>
       </p>
     </footer>
   );

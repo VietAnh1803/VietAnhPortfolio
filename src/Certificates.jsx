@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from "react";
-import { CERTIFICATES, certificates } from "./content";
+import { newTab, CERTIFICATES, certificates } from "./content";
 import { createMorph } from "./morph";
 
 const FOLDER = `${import.meta.env.BASE_URL}credentials/`;
@@ -101,6 +101,7 @@ export default function Certificates() {
         <div className="cert-frame" ref={frame}>
           <canvas ref={canvas} aria-hidden="true" />
           <a
+            {...newTab}
             href={href}
             onPointerEnter={enter}
             onPointerLeave={leave}
@@ -143,7 +144,9 @@ export default function Certificates() {
               {playing ? "Pause" : "Play"}
             </button>
             <p>
-              <a href={CERTIFICATES}>All certificates</a>
+              <a {...newTab} href={CERTIFICATES}>
+                All certificates
+              </a>
             </p>
           </div>
         </div>
