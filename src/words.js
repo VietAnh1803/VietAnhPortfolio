@@ -108,15 +108,18 @@ export function createWords(canvas) {
       pen.font = `760 ${size}px "Archivo Variable", Arial, sans-serif`;
       if ("letterSpacing" in pen) pen.letterSpacing = `${-0.03 * size}px`;
     };
-    // Phones get one word per line, so the letters stay large.
-    const lines = area.width < 600 ? word.split(" ") : [word];
+    // One line, or one word per line: whichever gives the larger letters.
     set(100);
-    const wide = Math.max(...lines.map((line) => pen.measureText(line).width));
-    const tall = 1 + (lines.length - 1) * 0.84;
-    const size = Math.min(
-      (page.width * 98) / wide,
-      (page.height * 0.96) / tall,
-    );
+    const fit = (lines) => {
+      const wide = Math.max(
+        ...lines.map((line) => pen.measureText(line).width),
+      );
+      const tall = 1 + (lines.length - 1) * 0.84;
+      return Math.min((page.width * 98) / wide, (page.height * 0.96) / tall);
+    };
+    const split = word.split(" ");
+    const lines = fit(split) > fit([word]) ? split : [word];
+    const size = fit(lines);
     set(size);
     lines.forEach((line, k) => {
       const y =
