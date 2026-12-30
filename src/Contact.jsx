@@ -4,6 +4,7 @@ import { createWords } from "./words";
 
 const CV = `${import.meta.env.BASE_URL}Nguyen-Viet-Anh-CV.pdf`;
 const HELLO = "Let’s talk";
+const MAIL_WORD = "Say hello";
 const links = [
   ["CV", CV, "My CV"],
   ["LinkedIn", LINKEDIN, "LinkedIn"],
@@ -42,8 +43,9 @@ export default function Contact() {
       .catch(() => {})
       .then(() => {
         if (!live) return;
-        if (dots) dots.write(HELLO);
-        else setDrawn(false);
+        if (!dots) return setDrawn(false);
+        dots.write(HELLO);
+        return dots.prepare([MAIL_WORD, ...links.map(([, , word]) => word)]);
       });
     return () => {
       live = false;
@@ -75,7 +77,7 @@ export default function Contact() {
             <WordLink
               className="button"
               href={`mailto:${EMAIL}`}
-              word="Say hello"
+              word={MAIL_WORD}
               onWord={write}
             >
               {EMAIL}

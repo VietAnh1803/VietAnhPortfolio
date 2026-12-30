@@ -303,25 +303,50 @@ export function startScene(canvas, sections) {
   let visible = true;
   let time = 40;
   let last = 0;
+  let sharpest = small ? 1.6 : 1.75;
+  let slow = 0;
+  let centers = [];
 
+  // Phones report a resize whenever the address bar slides away. The canvas keeps its size
+  // then, and setting it again would clear the picture in the middle of a scroll.
   function resize() {
-    const ratio = Math.min(window.devicePixelRatio || 1, small ? 1.6 : 1.75);
-    canvas.width = Math.round(canvas.clientWidth * ratio);
-    canvas.height = Math.round(canvas.clientHeight * ratio);
-    gl.viewport(0, 0, canvas.width, canvas.height);
+    const ratio = Math.min(window.devicePixelRatio || 1, sharpest);
+    const width = Math.round(canvas.clientWidth * ratio);
+    const height = Math.round(canvas.clientHeight * ratio);
+    if (canvas.width === width && canvas.height === height) return;
+    canvas.width = width;
+    canvas.height = height;
+    gl.viewport(0, 0, width, height);
+  }
+
+  // Fewer pixels when the graphics chip cannot keep up for about a second.
+  function relieve(gap) {
+    if (gap > 200) return;
+    slow = gap > 22 ? slow + 1 : Math.max(0, slow - 0.5);
+    if (slow < 40 || sharpest <= 1) return;
+    slow = 0;
+    sharpest = Math.max(
+      1,
+      Math.min(sharpest, window.devicePixelRatio || 1) - 0.3,
+    );
+    resize();
+  }
+
+  // Where the middle of each section sits on the page, so scrolling reads no layout.
+  function place() {
+    centers = sections.map((el) => {
+      const box = el.getBoundingClientRect();
+      return box.top + window.scrollY + box.height / 2;
+    });
   }
 
   // The view follows whichever two sections surround the middle of the screen.
   function wanted() {
-    const middle = window.innerHeight / 2;
-    const centers = sections.map((el) => {
-      const box = el.getBoundingClientRect();
-      return box.top + box.height / 2 - middle;
-    });
-    let i = centers.findIndex((c) => c > 0);
+    const middle = window.scrollY + window.innerHeight / 2;
+    const i = centers.findIndex((c) => c > middle);
     if (i === 0) return views[0];
     if (i < 0) return views[views.length - 1];
-    const part = -centers[i - 1] / (centers[i] - centers[i - 1]);
+    const part = (middle - centers[i - 1]) / (centers[i] - centers[i - 1]);
     const mix = Math.min(1, Math.max(0, (part - 0.2) / 0.6));
     const e = mix * mix * (3 - 2 * mix);
     const a = views[i - 1];
@@ -334,6 +359,7 @@ export function startScene(canvas, sections) {
   function draw(stamp) {
     frame = 0;
     const step = Math.min(0.05, (stamp - last) / 1000 || 0);
+    relieve(stamp - last);
     last = stamp;
     if (!still.matches) time += step;
     const target = wanted();
@@ -391,8 +417,11 @@ export function startScene(canvas, sections) {
     if (visible) request();
   });
   const theme = new MutationObserver(request);
+  const layout = new ResizeObserver(place);
 
   resize();
+  place();
+  sections.forEach((el) => layout.observe(el));
   watcher.observe(canvas);
   theme.observe(document.documentElement, { attributeFilter: ["data-theme"] });
   window.addEventListener("pointermove", onMove, { passive: true });
@@ -404,6 +433,7 @@ export function startScene(canvas, sections) {
     cancelAnimationFrame(frame);
     watcher.disconnect();
     theme.disconnect();
+    layout.disconnect();
     window.removeEventListener("pointermove", onMove);
     window.removeEventListener("scroll", onScroll);
     window.removeEventListener("resize", onResize);

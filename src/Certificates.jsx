@@ -155,7 +155,7 @@ export default function Certificates() {
         className={zoomed && resting ? "zoom is-open" : "zoom"}
         aria-hidden="true"
       >
-        {zoomed && resting && <img src={url(index)} alt="" />}
+        {entered && <img src={url(index)} alt="" />}
       </div>
     </section>
   );

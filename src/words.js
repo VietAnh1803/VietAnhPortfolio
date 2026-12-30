@@ -83,7 +83,9 @@ export function createWords(canvas) {
   attribute("a_look", 3);
   gl.bufferData(gl.ARRAY_BUFFER, look, gl.STATIC_DRAW);
   const placeBuffer = attribute("a_at", 3);
-  const uniform = (name) => gl.getUniformLocation(program, name);
+  const uniform = {};
+  for (const name of ["ink", "cool", "warm", "size", "dot", "time"])
+    uniform[name] = gl.getUniformLocation(program, `u_${name}`);
   gl.enable(gl.BLEND);
 
   let width = 1;
@@ -96,10 +98,14 @@ export function createWords(canvas) {
   let time = 0;
   let visible = false;
   let arrived = false;
+  let stopped = false;
   const mouse = { x: -1e4, y: -1e4 };
 
-  // Reads the shape of the word from a hidden canvas and lays an even grid of dots over it.
-  function measure() {
+  // Reads the shape of a word from a hidden canvas and lays an even grid of dots over it.
+  // This takes several milliseconds, so every word is read once and kept.
+  const shapes = new Map();
+  function shape(word) {
+    if (shapes.has(word)) return shapes.get(word);
     const page = document.createElement("canvas");
     page.width = Math.max(1, Math.round(area.width));
     page.height = Math.max(1, Math.round(area.height));
@@ -132,14 +138,23 @@ export function createWords(canvas) {
     let ink = 0;
     for (let y = 0; y < page.height; y += 2)
       for (let x = 0; x < page.width; x += 2) if (filled(x, y)) ink += 4;
-    if (!ink) return;
+    if (!ink) return null;
     // Whole screen pixels between dots, otherwise the grid shows bands.
     const ratio = canvas.width / width;
-    gap = Math.ceil(Math.sqrt(ink / count) * ratio) / ratio;
+    const gap = Math.ceil(Math.sqrt(ink / count) * ratio) / ratio;
     const spots = [];
     for (let x = gap / 2; x < page.width; x += gap)
       for (let y = gap / 2; y < page.height; y += gap)
         if (filled(x, y)) spots.push(x, y);
+    shapes.set(word, { gap, spots });
+    return shapes.get(word);
+  }
+
+  function measure() {
+    const found = shape(word);
+    if (!found) return;
+    const { spots } = found;
+    gap = found.gap;
     // Dots keep their order from left to right, so one word flows into the next.
     const places = spots.length / 2;
     for (let i = 0; i < count; i++) {
@@ -151,11 +166,15 @@ export function createWords(canvas) {
 
   function resize() {
     const ratio = Math.min(window.devicePixelRatio || 1, 2);
+    const wide = Math.round(canvas.clientWidth * ratio);
+    const tall = Math.round(canvas.clientHeight * ratio);
+    if (canvas.width === wide && canvas.height === tall) return;
     width = canvas.clientWidth;
     height = canvas.clientHeight;
-    canvas.width = Math.round(width * ratio);
-    canvas.height = Math.round(height * ratio);
-    gl.viewport(0, 0, canvas.width, canvas.height);
+    canvas.width = wide;
+    canvas.height = tall;
+    gl.viewport(0, 0, wide, tall);
+    shapes.clear();
     // The canvas is larger than the word's own box, so dots can fly out of it.
     const box = canvas.getBoundingClientRect();
     const host = canvas.parentElement.getBoundingClientRect();
@@ -175,12 +194,12 @@ export function createWords(canvas) {
     gl.clearColor(0, 0, 0, 0);
     gl.clear(gl.COLOR_BUFFER_BIT);
     gl.blendFunc(gl.ONE, gl.ONE_MINUS_SRC_ALPHA);
-    gl.uniform3f(uniform("u_ink"), ...ink);
-    gl.uniform3f(uniform("u_cool"), ...cool);
-    gl.uniform3f(uniform("u_warm"), ...warm);
-    gl.uniform2f(uniform("u_size"), width, height);
-    gl.uniform1f(uniform("u_dot"), (gap * 0.86 + 0.7) * ratio);
-    gl.uniform1f(uniform("u_time"), time);
+    gl.uniform3f(uniform.ink, ...ink);
+    gl.uniform3f(uniform.cool, ...cool);
+    gl.uniform3f(uniform.warm, ...warm);
+    gl.uniform2f(uniform.size, width, height);
+    gl.uniform1f(uniform.dot, (gap * 0.86 + 0.7) * ratio);
+    gl.uniform1f(uniform.time, time);
     gl.bindBuffer(gl.ARRAY_BUFFER, placeBuffer);
     gl.bufferData(gl.ARRAY_BUFFER, at, gl.DYNAMIC_DRAW);
     gl.drawArrays(gl.POINTS, 0, count);
@@ -294,7 +313,17 @@ export function createWords(canvas) {
       }
       if (visible || still) run();
     },
+    // Reads words ahead of time, one per idle moment, so pointing at a link never waits.
+    prepare(list) {
+      const next = list.find((item) => !shapes.has(item));
+      if (!next || stopped) return;
+      const wait = window.requestIdleCallback || ((f) => setTimeout(f, 200));
+      wait(() => {
+        if (!stopped && shape(next)) this.prepare(list);
+      });
+    },
     stop() {
+      stopped = true;
       visible = false;
       cancelAnimationFrame(frame);
       watcher.disconnect();

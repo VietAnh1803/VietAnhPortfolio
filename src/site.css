@@ -74,6 +74,20 @@ a {
 a:hover {
   color: var(--blue);
 }
+a,
+button {
+  transition:
+    color 180ms ease,
+    background-color 180ms ease,
+    border-color 180ms ease,
+    transform 180ms ease;
+}
+.button:active,
+.filters button:active,
+.cert-controls button:active,
+.contact-mail button:active {
+  transform: scale(0.97);
+}
 :focus-visible {
   outline: 2px solid var(--warm);
   outline-offset: 4px;
@@ -358,16 +372,27 @@ h1 span {
   position: relative;
   isolation: isolate;
 }
-.wall::before {
-  content: "";
+/* A light behind the tools that trails the pointer. It is moved, never painted again. */
+.wall-light {
   position: absolute;
   inset: 0;
   z-index: -1;
+  overflow: clip;
+}
+.wall-light i {
+  position: absolute;
+  left: 70%;
+  top: 30%;
+  width: 76rem;
+  height: 76rem;
+  margin: -38rem;
   background: radial-gradient(
-    38rem circle at var(--x, 70%) var(--y, 30%),
+    closest-side,
     color-mix(in srgb, var(--blue) 17%, transparent),
     transparent
   );
+  transition: transform 700ms cubic-bezier(0.16, 1, 0.3, 1);
+  will-change: transform;
 }
 .filters {
   display: flex;
@@ -723,11 +748,16 @@ h1 span {
   place-items: center;
   background: color-mix(in srgb, var(--bg) 72%, transparent);
   opacity: 0;
+  visibility: hidden;
   pointer-events: none;
-  transition: opacity 200ms ease;
+  transition:
+    opacity 240ms ease,
+    visibility 0s 240ms;
 }
 .zoom.is-open {
   opacity: 1;
+  visibility: visible;
+  transition-delay: 0s;
 }
 .zoom img {
   width: auto;
@@ -735,20 +765,11 @@ h1 span {
   height: 84vh;
   border-radius: 8px;
   object-fit: contain;
-  animation: grow 280ms cubic-bezier(0.2, 0.8, 0.2, 1);
+  transform: scale(0.86);
+  transition: transform 340ms cubic-bezier(0.16, 1, 0.3, 1);
 }
-@keyframes grow {
-  from {
-    transform: scale(0.72);
-  }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .catalog path,
-  .zoom img,
-  .cert-side i {
-    animation: none;
-  }
+.zoom.is-open img {
+  transform: none;
 }
 
 .contact {
@@ -896,5 +917,48 @@ h1 span {
   }
   .chart .name {
     font-size: 30px;
+  }
+}
+
+/* The story's text rises out of the scene and sinks back into it, tied to the scroll. */
+@supports (animation-timeline: view()) {
+  .story article > * {
+    animation: pass linear both;
+    animation-timeline: view();
+  }
+  /* Whoever tabs to a link in it has to be able to read it. */
+  .story article:focus-within > * {
+    animation: none;
+  }
+}
+@keyframes pass {
+  0% {
+    opacity: 0;
+    transform: translateY(3rem);
+  }
+  18%,
+  84% {
+    opacity: 1;
+    transform: none;
+  }
+  100% {
+    opacity: 0;
+  }
+}
+
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation-duration: 420ms;
+}
+.is-fading * {
+  transition: none !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
   }
 }

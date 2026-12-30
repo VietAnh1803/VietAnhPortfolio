@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from "react";
+import { flushSync } from "react-dom";
 import Certificates from "./Certificates";
 import Contact from "./Contact";
 import {
@@ -11,6 +12,7 @@ import {
   stack,
   story,
 } from "./content";
+import { startGlide } from "./glide";
 import { startScene } from "./scene";
 import Visual from "./Visuals";
 
@@ -33,7 +35,22 @@ function useTheme() {
       // The choice still applies to this visit when storage is unavailable.
     }
   }, [theme]);
-  return [theme, () => setTheme(theme === "light" ? "dark" : "light")];
+  const change = () => {
+    const root = document.documentElement;
+    const next = () =>
+      flushSync(() => setTheme(theme === "light" ? "dark" : "light"));
+    if (
+      !document.startViewTransition ||
+      window.matchMedia("(prefers-reduced-motion: reduce)").matches
+    )
+      return next();
+    // The page fades as one picture, so its own colour transitions wait.
+    root.classList.add("is-fading");
+    return document
+      .startViewTransition(next)
+      .finished.finally(() => root.classList.remove("is-fading"));
+  };
+  return [theme, change];
 }
 
 function Header() {
@@ -277,19 +294,19 @@ function Tools() {
   const [filter, setFilter] = useState("all");
   const matches = (where) =>
     filter === "all" || where === "both" || where === filter;
+  const glow = useRef(null);
   const light = (event) => {
+    if (event.pointerType === "touch") return;
     const box = event.currentTarget.getBoundingClientRect();
-    event.currentTarget.style.setProperty(
-      "--x",
-      `${event.clientX - box.left}px`,
-    );
-    event.currentTarget.style.setProperty(
-      "--y",
-      `${event.clientY - box.top}px`,
-    );
+    const x = event.clientX - box.left - box.width * 0.7;
+    const y = event.clientY - box.top - box.height * 0.3;
+    glow.current.style.transform = `translate(${x}px, ${y}px)`;
   };
   return (
     <section id="stack" className="section wall" onPointerMove={light}>
+      <div className="wall-light" aria-hidden="true">
+        <i ref={glow} />
+      </div>
       <header className="section-head">
         <h2>The tools, in the order data meets them</h2>
         <div className="filters" role="group" aria-label="Show tools">
@@ -335,6 +352,7 @@ function Tools() {
 }
 
 export default function Portfolio() {
+  useEffect(startGlide, []);
   return (
     <>
       <a className="skip" href="#work">
