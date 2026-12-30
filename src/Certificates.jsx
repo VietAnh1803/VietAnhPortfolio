@@ -93,8 +93,8 @@ export default function Certificates() {
       <header className="section-head">
         <h2>Degree and certificates</h2>
         <p>
-          Computer Science, major in Information Systems, at Ho Chi Minh City
-          University of Technology (HCMUT), VNU-HCM. Graduated November 2026.
+          Computer Science at Ho Chi Minh City University of Technology (HCMUT),
+          VNU-HCM. Graduated November 2026.
         </p>
       </header>
       <div className="cert-show">
