@@ -7,6 +7,7 @@
   --ink-2: #a9bac4;
   --rule: #23313a;
   --blue: #9fd6f0;
+  --title: #5cbcf2;
   --warm: #ffc275;
   --chart-1: #4f7f96;
   --chart-2: #9fd6f0;
@@ -22,7 +23,8 @@
   --ink-2: #475b67;
   --rule: #c4d1d9;
   --blue: #14506e;
-  --warm: #8f4708;
+  --title: #0a6ea6;
+  --warm: #c96a12;
   --chart-1: #8fb4c6;
   --chart-2: #1d6c93;
   --chart-3: #c96a12;
@@ -33,6 +35,9 @@
   --font: "Archivo Variable", "Segoe UI", Arial, sans-serif;
   --gutter: clamp(1.25rem, 5vw, 5rem);
   --header: 4.25rem;
+  /* Size of a project name, and how far its details are set in to line up with it. */
+  --name: clamp(1.625rem, 2.7vw, 2.625rem);
+  --indent: calc(var(--name) * 0.9);
 }
 
 body {
@@ -248,6 +253,24 @@ h1 span {
   min-height: 125vh;
   min-height: 125svh;
 }
+/* Names the project for as long as its steps scroll past. It takes no height itself. */
+.story-name {
+  position: sticky;
+  top: calc(var(--header) + 0.75rem);
+  z-index: 1;
+  height: 0;
+  padding-inline: var(--gutter);
+}
+.story .story-name {
+  max-width: none;
+  font-size: clamp(1.25rem, 1.9vw, 1.75rem);
+}
+.story-name strong {
+  font-weight: 640;
+  font-stretch: 112%;
+  letter-spacing: -0.02em;
+  line-height: 1.1;
+}
 .story h2 {
   max-width: 11em;
   font-size: clamp(2.25rem, 4.4vw, 4.5rem);
@@ -270,8 +293,35 @@ h1 span {
   gap: 1.5rem;
   margin-bottom: clamp(2.5rem, 5vw, 4.5rem);
 }
-.section-gap {
-  margin-top: clamp(6rem, 12vw, 11rem);
+
+/* Every project, job and group is named in this colour, behind a square mark. Section
+   names stay white, so the two levels can be told apart without reading them. */
+.item {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: 0.5em;
+  color: var(--title);
+}
+.item::before {
+  content: "";
+  width: 0.4em;
+  height: 0.4em;
+  margin-top: 0.34em;
+  background: var(--warm);
+}
+.item-head {
+  display: grid;
+  align-content: start;
+  gap: 0.6rem;
+}
+.item-head .item {
+  font-size: var(--name);
+  line-height: 1.08;
+}
+.item-head .fine,
+.feature > div:last-child > :not(.item-head),
+.results-note {
+  padding-left: var(--indent);
 }
 .section-head h2 {
   max-width: 14em;
@@ -279,7 +329,7 @@ h1 span {
   letter-spacing: -0.04em;
   line-height: 0.96;
 }
-.section-head p {
+.section-head > p {
   color: var(--ink-2);
   font-size: 1.25rem;
 }
@@ -289,10 +339,6 @@ h1 span {
   gap: 1rem clamp(2rem, 6vw, 6rem);
   padding-block: clamp(1.75rem, 3vw, 2.75rem);
   border-top: 1px solid var(--rule);
-}
-.row h3 {
-  font-size: clamp(1.625rem, 2.7vw, 2.625rem);
-  line-height: 1.08;
 }
 .row > div {
   display: grid;
@@ -322,10 +368,17 @@ h1 span {
   font-size: 1rem;
 }
 
+/* Set in under the project they belong to, with the figures still on the page's grid. */
+.results {
+  --between: clamp(2rem, 6vw, 6rem);
+  margin-left: var(--indent);
+}
 .results > div {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
-  gap: 0 clamp(2rem, 6vw, 6rem);
+  grid-template-columns:
+    minmax(0, 1fr)
+    calc((100% + var(--indent) - var(--between)) / 2);
+  gap: 0 var(--between);
   align-items: end;
   padding-block: clamp(1.5rem, 3vw, 2.5rem);
   border-top: 1px solid var(--rule);
@@ -342,10 +395,10 @@ h1 span {
   gap: 0.9rem;
 }
 .results strong {
-  font-size: clamp(4.5rem, 11vw, 11rem);
-  font-weight: 680;
-  font-stretch: 112%;
-  letter-spacing: -0.06em;
+  font-size: clamp(3rem, 5.6vw, 5.5rem);
+  font-weight: 640;
+  font-stretch: 108%;
+  letter-spacing: -0.05em;
   line-height: 0.8;
 }
 .results i {
@@ -528,9 +581,6 @@ h1 span {
   display: grid;
   gap: 1.1rem;
 }
-.feature h3 {
-  font-size: clamp(2rem, 3.6vw, 3.5rem);
-}
 .chart svg {
   display: block;
   width: 100%;
@@ -634,12 +684,11 @@ h1 span {
 .catalog ol {
   display: grid;
   align-content: center;
-  gap: 0.35rem;
-  font-size: clamp(1.375rem, 2.5vw, 2.25rem);
-  font-weight: 640;
-  font-stretch: 112%;
-  letter-spacing: -0.03em;
-  line-height: 1.15;
+  gap: 0.5rem;
+  color: var(--ink-2);
+  font-size: clamp(1.125rem, 1.6vw, 1.5rem);
+  font-weight: 500;
+  line-height: 1.2;
 }
 .earlier span {
   color: var(--ink-2);
@@ -892,6 +941,9 @@ h1 span {
   .results dt {
     margin-bottom: 1.25rem;
   }
+  .row > div:not(.item-head) {
+    padding-left: var(--indent);
+  }
   .cert-show,
   .wall-row,
   .feature,
@@ -937,10 +989,11 @@ h1 span {
     transform: translateY(3rem);
   }
   18%,
-  84% {
+  68% {
     opacity: 1;
     transform: none;
   }
+  77%,
   100% {
     opacity: 0;
   }

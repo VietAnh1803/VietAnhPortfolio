@@ -92,10 +92,13 @@ export default function Certificates() {
     <section id="credentials" className="section certificates">
       <header className="section-head">
         <h2>Degree and certificates</h2>
-        <p>
-          Computer Science at Ho Chi Minh City University of Technology (HCMUT),
-          VNU-HCM. Graduated November 2026.
-        </p>
+        <div className="item-head">
+          <h3 className="item">Computer Science</h3>
+          <p className="fine">
+            Ho Chi Minh City University of Technology (HCMUT), VNU-HCM.
+            Graduated November 2026.
+          </p>
+        </div>
       </header>
       <div className="cert-show">
         <div className="cert-frame" ref={frame}>

@@ -113,6 +113,9 @@ function Stage() {
           className="story"
           aria-label="How my stock data pipeline works"
         >
+          <p className="story-name">
+            <strong className="item">Vietnam Stock Data Pipeline</strong>
+          </p>
           {story.map(({ title, text }, i) => (
             <article key={title} data-view>
               <h2>{title}</h2>
@@ -134,11 +137,10 @@ function Stage() {
                     </a>
                   </p>
                   <p className="fine">
-                    My stock data pipeline: Big Data coursework by a team of
-                    three, where I wrote all the code. I extended it in 2026. It
-                    runs in CI on sample data with a Snowflake emulator, not on
-                    live market data. The scene behind this text is an
-                    illustration.
+                    Big Data coursework by a team of three, where I wrote all
+                    the code. I extended it in 2026. It runs in CI on sample
+                    data with a Snowflake emulator, not on live market data. The
+                    scene behind this text is an illustration.
                   </p>
                 </>
               )}
@@ -155,18 +157,21 @@ function Work() {
     <section id="work" className="section">
       <span id="experience" />
       <header className="section-head">
-        <h2>At OSAS since June 2025</h2>
+        <h2>Work</h2>
         <p>
-          Data Engineer. Client work is confidential, so this covers the domain,
-          tools and methods only.
+          Data Engineer at OSAS since June 2025. Client work is confidential, so
+          this covers the domain, tools and methods only.
         </p>
       </header>
       {jobs.map(({ title, text, tools, icons, diagram }) => (
         <article key={title} className="row">
-          <h3>{title}</h3>
+          <div className="item-head">
+            <h3 className="item">{title}</h3>
+            <p className="fine">{tools}</p>
+          </div>
           <div>
             <p>{text}</p>
-            <ul className="mini-logos" aria-label={tools}>
+            <ul className="mini-logos" aria-hidden="true">
               {icons.map((icon) => (
                 <li key={icon}>
                   <img
@@ -179,7 +184,6 @@ function Work() {
                 </li>
               ))}
             </ul>
-            <p className="fine">{tools}</p>
           </div>
           {diagram && (
             <figure id="dwh-architecture" className="diagram">
@@ -213,12 +217,28 @@ function Projects() {
   return (
     <section id="projects" className="section">
       <header className="section-head">
-        <h2>HealthMate, my graduation thesis</h2>
-        <p>
-          A health app for smartwatches by a team of three. I designed the
-          Flutter app and helped evaluate its models.
-        </p>
+        <h2>Projects</h2>
       </header>
+      <article className="row">
+        <div className="item-head">
+          <h3 className="item">HealthMate</h3>
+          <p className="fine">Graduation thesis, team of three</p>
+        </div>
+        <div>
+          <p>
+            A health app for smartwatches. I designed the Flutter app and helped
+            evaluate its models.
+          </p>
+          <p className="links">
+            <a {...newTab} href="https://github.com/Brookvita3/HealthMate">
+              Backend and OCR
+            </a>
+            <a {...newTab} href="https://github.com/Btbach25/HealthMate_FE">
+              Flutter app
+            </a>
+          </p>
+        </div>
+      </article>
       <dl className="results">
         {results.map(({ value, share, label, note }) => (
           <div key={label}>
@@ -238,18 +258,6 @@ function Projects() {
         normalize their signals. Calibrating on resting data only, as a live app
         would, is still untested.
       </p>
-      <p className="links">
-        <a {...newTab} href="https://github.com/Brookvita3/HealthMate">
-          Backend and OCR
-        </a>
-        <a {...newTab} href="https://github.com/Btbach25/HealthMate_FE">
-          Flutter app
-        </a>
-      </p>
-
-      <header className="section-head section-gap">
-        <h2>Other projects</h2>
-      </header>
       {projects.map(({ title, kind, text, links, visual }, i) => (
         <article
           key={title}
@@ -257,9 +265,11 @@ function Projects() {
         >
           <Visual name={visual} />
           <div>
-            <h3>{title}</h3>
+            <div className="item-head">
+              <h3 className="item">{title}</h3>
+              <p className="fine">{kind}</p>
+            </div>
             <p>{text}</p>
-            <p className="fine">{kind}</p>
             {links && (
               <p className="links">
                 {links.map(([name, href]) => (
@@ -308,7 +318,8 @@ function Tools() {
         <i ref={glow} />
       </div>
       <header className="section-head">
-        <h2>The tools, in the order data meets them</h2>
+        <h2>Tools</h2>
+        <p>In the order data meets them.</p>
         <div className="filters" role="group" aria-label="Show tools">
           {filters.map(([key, label]) => (
             <button
@@ -324,7 +335,7 @@ function Tools() {
       </header>
       {stack.map(({ stage, tools }) => (
         <div key={stage} className="wall-row">
-          <h3>{stage}</h3>
+          <h3 className="item">{stage}</h3>
           <ul>
             {tools.map(([name, role, icon, where, dark]) => (
               <li
