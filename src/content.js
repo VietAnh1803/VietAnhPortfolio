@@ -191,13 +191,19 @@ export const stack = [
 ];
 
 const verify = (id) => `https://www.coursera.org/verify/${id}`;
-const pdf = (name) => `${import.meta.env.BASE_URL}credentials/${name}.pdf`;
+// Most relevant to data engineering first.
 export const certificates = [
   [
-    "Introduction to Data Engineering",
-    "IBM, Aug 2026",
-    "ibm-intro-data-engineering-cropped.webp",
-    verify("M1BKYHR20V6U"),
+    "ETL and Data Pipelines with Shell, Airflow and Kafka",
+    "IBM, Oct 2026",
+    "ibm-etl-airflow-kafka.webp",
+    verify("X75T3K2HDDF6"),
+  ],
+  [
+    "Data Warehouse Fundamentals",
+    "IBM, Nov 2026",
+    "ibm-data-warehouse.webp",
+    verify("2Z866ANZDJGO"),
   ],
   [
     "Python Project for Data Engineering",
@@ -218,33 +224,27 @@ export const certificates = [
     verify("1URYNTICH2R7"),
   ],
   [
+    "Hands-on Introduction to Linux Commands and Shell Scripting",
+    "IBM, Sep 2026",
+    "ibm-linux.webp",
+    verify("FE815E5XYGDY"),
+  ],
+  [
+    "Introduction to Data Engineering",
+    "IBM, Aug 2026",
+    "ibm-intro-data-engineering-cropped.webp",
+    verify("M1BKYHR20V6U"),
+  ],
+  [
     "Introduction to Relational Databases (RDBMS)",
     "IBM, Sep 2026",
     "ibm-relational-databases-cropped.webp",
     verify("MQC0S2FFHCM5"),
   ],
   [
-    "Hands-on Introduction to Linux Commands",
-    "IBM, Sep 2026",
-    "ibm-linux.webp",
-    verify("FE815E5XYGDY"),
-  ],
-  [
     "Python for Data Science, AI & Development",
     "IBM, Sep 2026",
     "ibm-python-data-science-cropped.webp",
     verify("F3ZLX53QOUHF"),
-  ],
-  [
-    "Introduction to SQL",
-    "SoloLearn, Oct 2025",
-    "sololearn-sql.jpg",
-    pdf("sololearn-sql"),
-  ],
-  [
-    "Google Sheets Fundamentals",
-    "DataCamp, Sep 2025",
-    "datacamp-google-sheets.jpg",
-    pdf("datacamp-google-sheets"),
   ],
 ];
